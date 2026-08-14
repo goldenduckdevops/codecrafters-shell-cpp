@@ -20,7 +20,7 @@ int main()
 		else if (command.substr(0, 5) == "type ")
 		{
 			std::string s = command.substr(5);
-			if (s == "echo" || s == "type" || s == "echo")
+			if (s == "echo" || s == "type" || s == "exit")
 				std::cout << s << " is a shell builtin" << std::endl;
 			else
 				std::cout << s << ": command not found" << std::endl;
