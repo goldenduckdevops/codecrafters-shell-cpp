@@ -15,10 +15,17 @@ int main()
 		std::getline(std::cin, command);
 		if (command == "exit")
 			break;
-		if (command.substr(0, 5) == "echo "){
-			std::cout << command.substr(5) << '\n';
-			continue;
+		else if (command.substr(0, 5) == "echo ")
+			std::cout << command.substr(5) << std::endl;
+		else if (command.substr(0, 5) == "type ")
+		{
+			std::string s = command.substr(5);
+			if (s == "echo" || s == "type" || s == "echo")
+				std::cout << s << " is a shell builtin" << std::endl;
+			else
+				std::cout << s << ": command not found" << std::endl;
 		}
-		std::cout << command << ": command not found" << std::endl;
+		else
+			std::cout << command << ": command not found" << std::endl;
 	}
 }
